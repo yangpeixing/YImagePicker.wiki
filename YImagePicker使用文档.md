@@ -16,21 +16,188 @@
     - [普通预览](#普通预览)
     - [编辑预览](#编辑预览)
 - [调用单图剪裁](#调用单图剪裁)
-    - [设置剪裁比例](#设置剪裁比例)
-    - [设置圆形剪裁](#设置圆形剪裁)
 - [调用拍照](#调用拍照)
 - [调用拍照并剪裁](#调用拍照并剪裁)
 - [设置选择器调用失败回调](#设置选择器调用失败回调)
+    - [错误码对照](#错误码对照)
+
 <!-- /TOC -->
 
 ## 小红书图片选择器
 ### 属性配置
-
+```java
+ImagePicker.withCrop(new RedBookCropPresenter())//设置presenter
+           .setMaxCount(9)//设置选择数量
+           .showCamera(true)//设置显示拍照
+           .setColumnCount(4)//设置列数
+           .mimeType(MimeType.ofImage())//设置需要加载的文件类型
+           .filterMimeType(MimeType.GIF)//设置需要过滤掉的文件类型
+           .setFirstImageItem(null)//设置上一次选中的图片
+           .setFirstImageUrl(null)//设置上一次选中的图片地址
+           .setVideoSinglePick(true)//设置视频单选
+           .setCropPicSaveFilePath("剪裁图片保存路径")
+           .setMaxVideoDuration(2000L)//设置可选区的最大视频时长
+           .pick(this, new OnImagePickCompleteListener() {
+                @Override
+                public void onImagePickComplete(ArrayList<ImageItem> items) {
+                    //图片剪裁回调，主线程
+                    //注意：剪裁回调里的ImageItem中getCropUrl()才是剪裁过后的图片地址
+                }
+            });
+```
 ### 自定义交互层ICropPickerBindPresenter
+```java
+public class RedBookCropPresenter implements ICropPickerBindPresenter {
 
+    @Override
+    public void displayListImage(ImageView imageView, ImageItem item, int size) {
+        Glide.with(imageView.getContext()).load(item.path).into(imageView);
+    }
+
+    /**
+     * 加载剪裁区域里的图片
+     *
+     * @param imageView imageView
+     * @param item      当前图片信息
+     */
+    @Override
+    public void displayCropImage(ImageView imageView, ImageItem item) {
+        Glide.with(imageView.getContext()).load(item.path)
+                .apply(new RequestOptions().format(DecodeFormat.PREFER_ARGB_8888))
+                .into(imageView);
+    }
+
+    @Override
+    public CropUiConfig getUiConfig(Context context) {
+        CropUiConfig config = new CropUiConfig();
+        return config;
+    }
+
+    /**
+     * 选择超过数量限制提示
+     *
+     * @param context    上下文
+     * @param maxCount   最大数量
+     * @param defaultTip 默认提示文本 “最多选择maxCount张图片”
+     */
+    @Override
+    public void overMaxCountTip(Context context, int maxCount, String defaultTip) {
+        if (context == null) {
+            return;
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        builder.setMessage(defaultTip);
+        builder.setPositiveButton(com.ypx.imagepicker.R.string.picker_str_isee,
+                new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialogInterface, int i) {
+                        dialogInterface.dismiss();
+                    }
+                });
+        AlertDialog dialog = builder.create();
+        dialog.show();
+    }
+
+    /**
+     * 在单选视频里，点击视频item会触发此回调
+     *
+     * @param activity  页面
+     * @param imageItem 当前选中视频
+     */
+    @Override
+    public void clickVideo(Activity activity, ImageItem imageItem) {
+        Toast.makeText(activity, imageItem.path, Toast.LENGTH_SHORT).show();
+    }
+}
+
+```
 ### 自定义UI样式CropUiConfig
+```java
+@Override
+    public CropUiConfig getUiConfig(Context context) {
+        CropUiConfig config = new CropUiConfig();
+        //设置主题色，包含选中样式的圆形背景色和边框色
+        config.setThemeColor(Color.parseColor("#ff2442"));
+        //设置item未选中图标
+        config.setUnSelectIconID(R.mipmap.picker_icon_unselect);
+        //设置相机图标
+        config.setCameraIconID(R.mipmap.picker_ic_camera);
+        //设置返回图标
+        config.setBackIconID(R.mipmap.picker_icon_close_black);
+        //设置剪裁区域自适应图标
+        config.setFitIconID(R.mipmap.picker_icon_fit);
+        //设置剪裁区域充满图标
+        config.setFullIconID(R.mipmap.picker_icon_full);
+        //设置留白图标
+        config.setGapIconID(R.mipmap.picker_icon_haswhite);
+        //设置填充图标
+        config.setFillIconID(R.mipmap.picker_icon_fill);
+        //设置视频暂停图标
+        config.setVideoPauseIconID(R.mipmap.picker_icon_video);
+        //设置返回按钮颜色
+        config.setBackIconColor(Color.WHITE);
+        //设置剪裁区域颜色
+        config.setCropViewBackgroundColor(Color.parseColor("#111111"));
+        //设置拍照图标背景色
+        config.setCameraBackgroundColor(Color.BLACK);
+        //设置标题栏背景色
+        config.setTitleBarBackgroundColor(Color.BLACK);
+        //设置下一步按钮选中文字颜色
+        config.setNextBtnSelectedTextColor(Color.WHITE);
+        //设置下一步按钮未选中文字颜色
+        config.setNextBtnUnSelectTextColor(Color.WHITE);
+        //设置标题文字颜色
+        config.setTitleTextColor(Color.WHITE);
+        //设置item列表背景色
+        config.setGridBackgroundColor(Color.BLACK);
+        //设置下一步按钮未选中时背景drawable
+        config.setNextBtnUnSelectBackground(PCornerUtils.cornerDrawable(Color.parseColor("#50B0B0B0"), PViewSizeUtils.dp(context, 30)));
+        //设置下一步按钮选中时背景drawable
+        config.setNextBtnSelectedBackground(PCornerUtils.cornerDrawable(Color.parseColor("#ff2442"), PViewSizeUtils.dp(context, 30)));
+        //设置是否显示下一步数量提示
+        config.setShowNextCount(false);
+        //设置下一步按钮文字
+        config.setNextBtnText("下一步");
+        config.setTitleArrowIconID(R.mipmap.picker_arrow_down);
+
+        config.setShowStatusBar(false);
+        return config;
+    }
+```
 ### Activity样式
+```java
+ImagePicker.withCrop(new RedBookCropPresenter())//设置presenter
+           //...省略若干属性
+           .pick(this, new OnImagePickCompleteListener() {
+                @Override
+                public void onImagePickComplete(ArrayList<ImageItem> items) {
+                    //图片剪裁回调，主线程
+                    //注意：剪裁回调里的ImageItem中getCropUrl()才是剪裁过后的图片地址
+                }
+            });
+```
 ### Fragment样式
+```java
+ImagePickAndCropFragment fragment= ImagePicker.withCrop(new RedBookCropPresenter())//设置presenter
+           //...省略若干属性
+           .pick(this, new OnImagePickCompleteListener() {
+                @Override
+                public void onImagePickComplete(ArrayList<ImageItem> items) {
+                    //图片剪裁回调，主线程
+                    //注意：剪裁回调里的ImageItem中getCropUrl()才是剪裁过后的图片地址
+                }
+            });
+```
+- 外部activity需要复写onBackPressed
+```java
+@Override
+public void onBackPressed() {
+    if (fragment != null && fragment.onBackPressed()) {
+        return;
+    }
+    super.onBackPressed();
+}
+```
 ## 微信图片选择器
 ### 属性配置
 ```java
