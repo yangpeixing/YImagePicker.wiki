@@ -207,6 +207,7 @@ ImagePicker.withMulti(new WXImgPickerPresenter())//指定presenter
            .mimeType(MimeType.ofAll())//设置要加载的文件类型，可指定单一类型
            .filterMimeType(MimeType.GIF)//设置需要过滤掉加载的文件类型
            .showCamera(true)//显示拍照
+           .setPreview(true)//开启预览
            .setVideoSinglePick(true)//设置视频单选
            .setSinglePickImageOrVideoType(true)//设置图片和视频单一类型选择
            .setMaxVideoDuration(2000L)//设置视频可选取的最大时长
