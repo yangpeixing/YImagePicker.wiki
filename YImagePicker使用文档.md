@@ -180,7 +180,7 @@ ImagePicker.withCrop(new RedBookCropPresenter())//设置presenter
 ```java
 ImagePickAndCropFragment fragment= ImagePicker.withCrop(new RedBookCropPresenter())//设置presenter
            //...省略若干属性
-           .pick(this, new OnImagePickCompleteListener() {
+           .pickWithFragment(new OnImagePickCompleteListener() {
                 @Override
                 public void onImagePickComplete(ArrayList<ImageItem> items) {
                     //图片剪裁回调，主线程
