@@ -1,0 +1,9 @@
+# 小红书图片选择器
+## 自定义交互层ICropPickerBindPresenter
+## 自定义UI样式CropUiConfig
+# 微信图片选择器
+## 自定义交互层IMultiPickerBindPresenter
+## 自定义UI样式PickerUiConfig
+# 调用单图剪裁
+# 调用拍照
+# 调用拍照并剪裁
