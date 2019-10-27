@@ -12,14 +12,17 @@
          - [自定义Item样式和逻辑](#自定义Item样式和逻辑)
     - [Activity样式](#Activity样式)
     - [Fragment样式](#Fragment样式)
-- [调用预览](#调用预览)
+- [多图预览](#调用预览)
     - [普通预览](#普通预览)
     - [编辑预览](#编辑预览)
-- [调用单图剪裁](#调用单图剪裁)
+- [单图剪裁](#单图剪裁)
+    - [单选并剪裁](#单选并剪裁)
+    - [拍照并剪裁](#拍照并剪裁)
+    - [直接调用剪裁](#直接调用剪裁)
 - [调用拍照](#调用拍照)
-- [调用拍照并剪裁](#调用拍照并剪裁)
 - [设置选择器调用失败回调](#设置选择器调用失败回调)
     - [错误码对照](#错误码对照)
+- [自定义回调](#自定义回调)
 
 <!-- /TOC -->
 
@@ -397,7 +400,7 @@ public void onBackPressed() {
     super.onBackPressed();
 }
 ```
-## 调用预览
+## 多图预览
 ### 普通预览
 ```java
 //配置需要预览的所有图片列表
@@ -421,15 +424,23 @@ ImagePicker.preview(this, new WXImgPickerPresenter(), allPreviewImageList, defau
         }
     });
 ```
-## 调用单图剪裁
+## 单图剪裁
+### 单选并剪裁
 ```java
  ImagePicker.withMulti(new WXImgPickerPresenter())
             .mimeType(MimeType.ofImage())
             .filterMimeType(MimeType.GIF)
-            .setCropRatio(1,1)//设置剪裁比例
+             //设置剪裁比例
+            .setCropRatio(1,1)
             .cropSaveFilePath("剪裁图片保存路径")
-            .cropRectMinMargin(50)//设置剪裁框间距，单位px
-            .cropAsCircle()//圆形剪裁
+            //设置剪裁框间距，单位px
+            .cropRectMinMargin(50)
+             //是否圆形剪裁，圆形剪裁时，setCropRatio无效
+            .cropAsCircle()
+             //设置剪裁模式，留白或充满  CropConfig.STYLE_GAP 或 CropConfig.STYLE_FILL
+            .cropStyle(CropConfig.STYLE_FILL)
+             //设置留白模式下生成的图片背景色，支持透明背景
+            .cropGapBackgroundColor(Color.TRANSPARENT)
             .crop(this, new OnImagePickCompleteListener() {
                 @Override
                 public void onImagePickComplete(ArrayList<ImageItem> items) {
@@ -437,6 +448,54 @@ ImagePicker.preview(this, new WXImgPickerPresenter(), allPreviewImageList, defau
                 }
             });
 ```
+### 拍照并剪裁
+```java
+CropConfig cropConfig = new CropConfig();
+ //设置剪裁比例
+cropConfig.setCropRatio(1, 1);
+//设置剪裁框间距，单位px
+cropConfig.setCropRectMargin(100);
+cropConfig.setCropSaveFilePath("剪裁生成的图片路径");
+//是否圆形剪裁，圆形剪裁时，setCropRatio无效
+cropConfig.setCircle(false);
+//设置剪裁模式，留白或充满  CropConfig.STYLE_GAP 或 CropConfig.STYLE_FILL
+cropConfig.setCropStyle(CropConfig.STYLE_GAP);
+//设置留白模式下生成的图片背景色，支持透明背景
+cropConfig.setCropGapBackgroundColor(Color.TRANSPARENT );
+//调用拍照
+ImagePicker.takePhotoAndCrop(this, new WXImgPickerPresenter(), cropConfig, 
+    new OnImagePickCompleteListener() {
+        @Override
+        public void onImagePickComplete(ArrayList<ImageItem> items) {
+            //剪裁回调，主线程
+        }
+    });
+```
+### 直接调用剪裁
+```java
+CropConfig cropConfig = new CropConfig();
+ //设置剪裁比例
+cropConfig.setCropRatio(1, 1);
+//设置剪裁框间距，单位px
+cropConfig.setCropRectMargin(100);
+cropConfig.setCropSaveFilePath("剪裁生成的图片路径");
+//是否圆形剪裁，圆形剪裁时，setCropRatio无效
+cropConfig.setCircle(false);
+//设置剪裁模式，留白或充满  CropConfig.STYLE_GAP 或 CropConfig.STYLE_FILL
+cropConfig.setCropStyle(CropConfig.STYLE_GAP);
+//设置留白模式下生成的图片背景色，支持透明背景
+cropConfig.setCropGapBackgroundColor(Color.TRANSPARENT );
+//调用剪裁
+String needCropImageUrl="需要剪裁的图片路径";
+ImagePicker.crop(this, new WXImgPickerPresenter(), cropConfig, needCropImageUrl，
+    new OnImagePickCompleteListener() {
+        @Override
+        public void onImagePickComplete(ArrayList<ImageItem> items) {
+            //剪裁回调，主线程
+        }
+    });
+```
+
 ## 调用拍照
 ```java
 ImagePicker.takePhoto(this, "拍照保存路径", new OnImagePickCompleteListener() {
@@ -445,21 +504,6 @@ ImagePicker.takePhoto(this, "拍照保存路径", new OnImagePickCompleteListene
                 //拍照回调，主线程
             }
         });
-```
-## 调用拍照并剪裁
-```java
-//配置剪裁属性
-MultiSelectConfig selectConfig = new MultiSelectConfig();
-selectConfig.setCropRatio(1, 1);//设置剪裁比例
-selectConfig.setCropRectMargin(50);//设置剪裁框间距，单位px
-selectConfig.setCropSaveFilePath("剪裁图片保存路径");
-selectConfig.setCircle(false);//是否圆形剪裁
-ImagePicker.takePhotoAndCrop(this, new WXImgPickerPresenter(), selectConfig, new OnImagePickCompleteListener() {
-    @Override
-    public void onImagePickComplete(ArrayList<ImageItem> items) {
-            //剪裁回调，主线程
-        }
-    });
 ```
 ## 设置选择器调用失败回调
 所有OnImagePickCompleteListener回调都可以设置OnImagePickCompleteListener2监听
@@ -485,4 +529,47 @@ ImagePicker.withMulti(new WXImgPickerPresenter())
 - **PRESENTER_NOT_FOUND**  ：-26885  没有配置presenter
 - **UI_CONFIG_NOT_FOUND**  ：-26886  没有配置presenter里的UiConfig
 - **SELECT_CONFIG_NOT_FOUND**  ：-26887  配置选项错误
-- **OTHER**  ：-26888  其他错误
+- **CROP_URL_NOT_FOUND**  ：-26888  剪裁url错误
+- **CROP_EXCEPTION** -26889 ：剪裁异常
+- **OTHER**  ：-26890  其他错误
+
+## 自定义回调
+所有OnImagePickCompleteListener回调都可以被自定义回调OnPickerCompleteListener给替换
+```java
+ImagePicker.withMulti(new WXImgPickerPresenter())
+            //...省略若干属性
+            .pick(new OnPickerCompleteListener<String>() {
+                @Override
+                public String onTransit(ArrayList<ImageItem> items) {
+                    return null;
+                }
+
+                @Override
+                public void onPickComplete(String s) {
+                    //回调
+                }
+        });
+```
+本库中默认实现了两种类型的转化
+- **OnStringCompleteListener**
+```java
+ImagePicker.withMulti(new WXImgPickerPresenter())
+            //...省略若干属性
+            .pick(new OnStringCompleteListener() {
+                @Override
+                public void onPickComplete(String path) {
+                    //回调
+                }
+            });
+```
+- **OnStringListCompleteListener**
+```java
+ImagePicker.withMulti(new WXImgPickerPresenter())
+            //...省略若干属性
+            .pick(new OnStringListCompleteListener() {
+                @Override
+                public void onPickComplete(ArrayList<String> list) {
+                    //回调
+                }
+            });
+```
