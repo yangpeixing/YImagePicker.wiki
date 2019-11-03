@@ -59,10 +59,9 @@ ImagePicker.withCrop(new RedBookCropPresenter())//设置presenter
             });
 ```
 ### 自定义Presenter
-参考demo中RedBookCropPresenter实现
+继承自ICropPickerBindPresenter并实现如下方法，具体使用可参考demo中RedBookCropPresenter实现
 ```java
 public class RedBookCropPresenter implements ICropPickerBindPresenter {
-
     /**
      * 加载列表图片
      *
@@ -269,7 +268,7 @@ ImagePicker.withMulti(new WXImgPickerPresenter())//指定presenter
             });
 ```
 ### 自定义Presenter
-参考demo中WXImgPickerPresenter实现
+继承自IMultiPickerBindPresenter并实现如下方法，具体使用可参考demo中WXImgPickerPresenter实现
 ```java
 public class WXImgPickerPresenter implements IMultiPickerBindPresenter {
     /**
@@ -486,6 +485,7 @@ public class CustomPickerItem extends BaseItemView {
 
 ```
 ### Activity样式
+支持直接调用选择器，默认会打开MultiImagePickerActivity。
 ```java
 ImagePicker.withMulti(new WXImgPickerPresenter())
         //...省略若干属性
@@ -496,7 +496,9 @@ ImagePicker.withMulti(new WXImgPickerPresenter())
             }
         });
 ```
+
 ### Fragment样式
+支持Fragment嵌入自定义的activity中，使用可参考MultiImagePickerActivity。
 ```java
 MultiImagePickerFragment fragment = ImagePicker.withMulti(new WXImgPickerPresenter())
         //...省略若干属性
@@ -507,7 +509,8 @@ MultiImagePickerFragment fragment = ImagePicker.withMulti(new WXImgPickerPresent
             }
         });
 ```
-- 外部activity需要复写onBackPressed
+
+外部activity需要复写onBackPressed
 ```java
 @Override
 public void onBackPressed() {
@@ -518,7 +521,9 @@ public void onBackPressed() {
 }
 ```
 ## 多图预览
+支持对一组图片进行预览操作，目前不支持预览视频。
 ### 普通预览
+支持大图、高清图的加载
 ```java
 //配置需要预览的所有图片列表
 ArrayList<ImageItem> allPreviewImageList = new ArrayList<>();
@@ -527,7 +532,9 @@ int defaultPosition = 0;
 //开启普通预览
 ImagePicker.preview(this, new WXImgPickerPresenter(), allPreviewImageList, defaultPosition, null);
 ```
+
 ### 编辑预览
+支持对预览的图片进行取消选中和排序
 ```java
 //配置需要预览的所有图片列表
 ArrayList<ImageItem> allPreviewImageList = new ArrayList<>();
@@ -541,8 +548,10 @@ ImagePicker.preview(this, new WXImgPickerPresenter(), allPreviewImageList, defau
         }
     });
 ```
+
 ## 单图剪裁
 支持对单张图片进行剪裁。支持调用选择器并剪裁，拍照并剪裁和直接调用剪裁
+
 ### 单选并剪裁
 ```java
  ImagePicker.withMulti(new WXImgPickerPresenter())
@@ -566,6 +575,7 @@ ImagePicker.preview(this, new WXImgPickerPresenter(), allPreviewImageList, defau
                 }
             });
 ```
+
 ### 拍照并剪裁
 ```java
 CropConfig cropConfig = new CropConfig();
@@ -618,6 +628,7 @@ ImagePicker.crop(this, new WXImgPickerPresenter(), cropConfig, needCropImageUrl�
 
 ## 调用摄像头
 支持直接调用手机摄像头
+
 ### 拍照
 拍照保存路径不需要精确到文件名，文件名会自定生成。默认以jpg格式保存，如果不指定拍照路径，则默认照片/视频存放在 DCIM/Camera 下
 ```java
@@ -791,7 +802,7 @@ public PickConstants getPickConstants(Context context) {
 }
 ```
 ### 全部常量：
-为了修改的统一，这里的常量命名严格按照string中字符串的命名来取
+为了修改的统一，这里的常量命名严格按照string中字符串的命名来取，详见PickConstants类
 ```java
 //拍照权限话术
 public String picker_str_camera_permission;
