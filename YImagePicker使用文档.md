@@ -1,39 +1,4 @@
-<!-- TOC -->
-- [小红书图片选择器](#小红书图片选择器)
-    - [属性配置](#属性配置)
-    - [自定义Presenter](#自定义Presenter)
-    - [自定义UI](#自定义UI)
-    - [Activity样式](#Activity样式)
-    - [Fragment样式](#Fragment样式)
-- [微信图片选择器](#微信图片选择器)
-    - [属性配置](#属性配置)
-    - [自定义Presenter](#自定义Presenter)
-    - [自定义UI](#自定义UI)
-    - [自定义Item样式和逻辑](#自定义Item样式和逻辑)
-    - [Activity样式](#Activity样式)
-    - [Fragment样式](#Fragment样式)
-- [多图预览](#调用预览)
-    - [普通预览](#普通预览)
-    - [编辑预览](#编辑预览)
-- [单图剪裁](#单图剪裁)
-    - [单选并剪裁](#单选并剪裁)
-    - [拍照并剪裁](#拍照并剪裁)
-    - [直接调用剪裁](#直接调用剪裁)
-- [调用摄像头](#调用摄像头)
-    - [拍照](#拍照)
-    - [拍视频](#拍视频)
-- [获取媒体库数据](#获取媒体库数据)
-    - [获取媒体相册数据](#获取媒体相册数据)
-    - [获取全部媒体文件](#获取全部媒体文件)
-    - [获取指定相册内全部媒体文件](#获取指定相册内全部媒体文件)
-    - [预加载获取指定相册内全部媒体文件](#预加载获取指定相册内全部媒体文件)
-- [设置选择器调用失败回调](#设置选择器调用失败回调)
-    - [错误码对照](#错误码对照)
-- [自定义回调](#自定义回调)
-- [全局常量配置](#常量配置)
-    - [全部常量](#全部常量)
-
-<!-- /TOC -->
+<!-- TOC -->autoauto- [小红书图片选择器](#小红书图片选择器)auto    - [属性配置](#属性配置)auto    - [自定义Presenter](#自定义presenter)auto    - [自定义UI](#自定义ui)auto    - [Activity样式](#activity样式)auto    - [Fragment样式](#fragment样式)auto- [微信图片选择器](#微信图片选择器)auto    - [属性配置](#属性配置-1)auto    - [自定义Presenter](#自定义presenter-1)auto    - [自定义UI](#自定义ui-1)auto    - [自定义Item样式和逻辑](#自定义item样式和逻辑)auto    - [Activity样式](#activity样式-1)auto    - [Fragment样式](#fragment样式-1)auto- [多图预览](#多图预览)auto    - [普通预览](#普通预览)auto    - [编辑预览](#编辑预览)auto- [单图剪裁](#单图剪裁)auto    - [单选并剪裁](#单选并剪裁)auto    - [拍照并剪裁](#拍照并剪裁)auto    - [直接调用剪裁](#直接调用剪裁)auto- [调用摄像头](#调用摄像头)auto    - [拍照](#拍照)auto    - [拍视频](#拍视频)auto- [获取媒体库数据](#获取媒体库数据)auto    - [获取媒体相册数据](#获取媒体相册数据)auto    - [获取全部媒体文件](#获取全部媒体文件)auto    - [获取指定相册内全部媒体文件](#获取指定相册内全部媒体文件)auto    - [预加载获取指定相册内全部媒体文件](#预加载获取指定相册内全部媒体文件)auto- [设置选择器调用失败回调](#设置选择器调用失败回调)auto    - [错误码对照](#错误码对照)auto- [自定义回调](#自定义回调)auto- [全局常量配置](#全局常量配置)auto    - [全部常量：](#全部常量)autoauto<!-- /TOC -->
 
 ## 小红书图片选择器
 ### 属性配置
@@ -542,6 +507,7 @@ ImagePicker.preview(this, new WXImgPickerPresenter(), allPreviewImageList, defau
     });
 ```
 ## 单图剪裁
+支持对单张图片进行剪裁。支持调用选择器并剪裁，拍照并剪裁和直接调用剪裁
 ### 单选并剪裁
 ```java
  ImagePicker.withMulti(new WXImgPickerPresenter())
@@ -588,7 +554,9 @@ ImagePicker.takePhotoAndCrop(this, new WXImgPickerPresenter(), cropConfig,
         }
     });
 ```
+
 ### 直接调用剪裁
+需要指定剪裁的原图完整路径
 ```java
 CropConfig cropConfig = new CropConfig();
  //设置剪裁比例
@@ -783,7 +751,8 @@ public PickConstants getPickConstants(Context context) {
     PickConstants pickConstants=new PickConstants(context);
     pickConstants.picker_str_only_select_image="我是自定义文本";
     //以下省略若干常量配置
-    return new PickConstants(context);
+    //...
+    return pickConstants;
 }
 ```
 ### 全部常量：
