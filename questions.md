@@ -52,7 +52,7 @@ https://github.com/yangpeixing/YImagePicker/wiki/Documentation_3.x#自定义UI
 ## 4.微信选择器的原图功能，为什么图片没有变化
 本框架中不处理图片的剪裁，所以本框架里的原图功能，仅仅是一个开关，如何拿到是否启动原图，请使用如下代码：
 ```java
-boolean isOpenOriginal = ImagePicker.isOriginalImage;
+imageItem.isOriginalImage();
 ```
 
 ## 5.选择器如何嵌套在viewpager中？实现类似小红书样式？
@@ -142,5 +142,10 @@ filterMimeTypes支持传入null，此时代表无需过滤。
 ## 11.小红书剪裁的四种模式是什么意思？assignGapState什么意思？
 小红书剪裁的四种模式分别对应为：剪裁区域充满，剪裁区域自适应，剪裁图片充满，剪裁图片留白
 assignGapState为true时代表只有 剪裁图片充满，剪裁图片留白两种状态。
+
+## 12.如何实现国际化？
+本框架支持使用者自定义所有string文件中的文本,使用者若需要更改其中某个文本,则需要copy框架内的item到主项目的string中,注意名称不得改变
+
+若要实现国际化,则需要在主项目的value中添加各个国家/地区的string文件,可参考demo中[values-en](https://github.com/yangpeixing/YImagePicker/blob/master/YPX_ImagePicker_androidx/app/src/main/res/values-en/strings.xml)
 
 
